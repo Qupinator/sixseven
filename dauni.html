@@ -377,16 +377,23 @@
 			z-index: 1; opacity: 0; transition: opacity var(--transition); pointer-events: none;
 		}
 		.release-card:hover .overlay { opacity: 1; pointer-events: auto; }
-		.release-card .overlay .episode-info { font-size: 0.75rem; color: var(--gold); font-weight: 600; margin-bottom: 4px; }
 		.release-card .overlay .title {
-			font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 8px;
+			font-size: 1rem; font-weight: 700; color: #fff; line-height: 1.3; margin-bottom: 6px;
 			display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
 		}
+		.release-card .overlay .episode-info { font-size: 0.75rem; color: var(--gold); font-weight: 600; margin-bottom: 6px; }
 		.release-card .overlay .meta {
 			display: flex; align-items: center; justify-content: space-between;
-			font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 12px; flex-wrap: wrap; gap: 6px;
+			font-size: 0.7rem; color: var(--text-secondary); margin-bottom: 8px; flex-wrap: wrap; gap: 6px;
 		}
 		.release-card .overlay .meta span { display: flex; align-items: center; gap: 4px; }
+		.release-card .overlay .overlay-genres {
+			display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px;
+		}
+		.release-card .overlay .overlay-genres span {
+			font-size: 0.62rem; color: var(--text-secondary);
+			background: rgba(255,255,255,0.08); padding: 1px 6px; border-radius: 4px;
+		}
 		.release-card .overlay .btn-watch {
 			display: block; width: 100%; padding: 8px 0; background: rgba(255,255,255,0.1);
 			backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1);
@@ -394,7 +401,10 @@
 			text-align: center; transition: all var(--transition); font-family: 'Inter', sans-serif;
 			cursor: pointer;
 		}
-		.release-card:hover .overlay .btn-watch { background: var(--gold); color: #0a0a0c; border-color: var(--gold); box-shadow: 0 0 15px var(--gold-glow); }
+		.release-card .overlay .btn-watch:hover {
+			background: var(--gold); color: #0a0a0c; border-color: var(--gold);
+			box-shadow: 0 0 15px var(--gold-glow);
+		}
 
 		/* ===== SCHEDULE ===== */
 		.schedule-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; border-bottom: 1px solid var(--glass-border); padding-bottom: 12px; }
@@ -443,15 +453,21 @@
 		.schedule-item .info-bottom .extra-info .time i { color: var(--gold); margin-right: 4px; }
 
 		/* ===== TITLE PAGE ===== */
-		.title-banner { position: relative; height: 600px; background-size: cover; background-position: center 20%; margin-top: -74px; }
+		.title-banner {
+			position: relative; min-height: 600px;
+			background-size: cover; background-position: center 20%;
+			margin-top: -74px;
+			display: flex; align-items: flex-end;
+		}
 		.title-banner::after {
 			content: ''; position: absolute; inset: 0;
-			background: linear-gradient(to top, var(--bg-primary) 0%, rgba(10,10,12,0.7) 50%, rgba(10,10,12,0.3) 100%),
-						linear-gradient(to right, var(--bg-primary) 0%, transparent 50%);
+			background: linear-gradient(to top, var(--bg-primary) 0%, rgba(10,10,12,0.7) 50%, rgba(10,10,12,0.3) 100%);
+			z-index: 0;
 		}
+		.title-banner .container { width: 100%; position: relative; z-index: 2; }
 		.title-banner-content {
-			position: absolute; bottom: 0; left: 0; right: 0; z-index: 2;
-			padding-bottom: 40px; display: flex; gap: 40px; align-items: flex-end;
+			padding-bottom: 40px;
+			display: flex; gap: 40px; align-items: flex-end;
 		}
 		.title-poster {
 			width: 240px; aspect-ratio: 2 / 3; border-radius: var(--border-radius);
@@ -490,6 +506,22 @@
 		.title-content { padding: 40px 0 60px; }
 		.title-layout { display: grid; grid-template-columns: 1fr 340px; gap: 40px; align-items: start; }
 
+		/* ===== Title tabs ===== */
+		.title-tabs {
+			display: flex; gap: 8px; flex-wrap: wrap;
+			margin-bottom: 28px; padding-bottom: 12px;
+			border-bottom: 1px solid var(--glass-border);
+		}
+		.title-tab {
+			padding: 8px 20px; border-radius: 8px; border: none; background: transparent;
+			color: var(--text-secondary); font-weight: 600; font-size: 0.9rem;
+			cursor: pointer; transition: all var(--transition); font-family: 'Inter', sans-serif;
+		}
+		.title-tab:hover { color: var(--text-primary); background: rgba(255,255,255,0.05); }
+		.title-tab.active { background: var(--gold); color: #0a0a0c; }
+		.title-tab-panel { display: none; }
+		.title-tab-panel.active { display: block; animation: pageFade 0.3s ease; }
+
 		.content-block { margin-bottom: 40px; }
 		.content-block:last-child { margin-bottom: 0; }
 		.block-title { font-size: 1.4rem; font-weight: 800; font-family: 'Montserrat', sans-serif; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; color: #fff; }
@@ -499,7 +531,7 @@
 		.video-placeholder {
 			position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000;
 			border-radius: var(--border-radius); display: flex; align-items: center; justify-content: center;
-			margin-bottom: 20px; overflow: hidden; border: 1px solid var(--glass-border); cursor: pointer;
+			overflow: hidden; border: 1px solid var(--glass-border); cursor: pointer;
 		}
 		.video-placeholder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.6; transition: opacity var(--transition); }
 		.video-placeholder:hover img { opacity: 0.8; }
@@ -511,28 +543,25 @@
 		}
 		.video-placeholder:hover .play-btn { transform: scale(1.1); background: #f44336; }
 
-		.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; }
-		.team-card { background: var(--bg-card); border-radius: var(--border-radius); padding: 16px; display: flex; align-items: center; gap: 12px; border: 1px solid var(--glass-border); }
-		.team-card .avatar { width: 48px; height: 48px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; color: var(--text-muted); flex-shrink: 0; }
-		.team-card .info .name { font-weight: 600; font-size: 0.95rem; color: #fff; }
-		.team-card .info .role { font-size: 0.8rem; color: var(--text-secondary); }
+		/* ===== Team (компактнее) ===== */
+		.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+		.team-card {
+			background: var(--bg-card); border-radius: 10px;
+			padding: 10px 12px; display: flex; align-items: center; gap: 10px;
+			border: 1px solid var(--glass-border);
+		}
+		.team-card .avatar {
+			width: 36px; height: 36px; border-radius: 50%; background: #333;
+			display: flex; align-items: center; justify-content: center;
+			font-size: 0.9rem; color: var(--text-muted); flex-shrink: 0;
+		}
+		.team-card .info .name { font-weight: 600; font-size: 0.85rem; color: #fff; line-height: 1.2; }
+		.team-card .info .role { font-size: 0.72rem; color: var(--text-secondary); }
 
 		.details-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 24px; background: var(--bg-card); padding: 24px; border-radius: var(--border-radius); border: 1px solid var(--glass-border); }
 		.details-grid .detail-item { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 8px; }
 		.details-grid .detail-item .label { color: var(--text-muted); font-size: 0.9rem; }
 		.details-grid .detail-item .value { color: #fff; font-size: 0.9rem; font-weight: 500; text-align: right; }
-
-		.torrent-list { display: flex; flex-direction: column; gap: 12px; }
-		.torrent-item { display: flex; align-items: center; justify-content: space-between; background: var(--bg-card); padding: 16px; border-radius: var(--border-radius); border: 1px solid var(--glass-border); transition: background var(--transition); }
-		.torrent-item:hover { background: var(--bg-card-hover); }
-		.torrent-info { display: flex; align-items: center; gap: 16px; }
-		.torrent-info .res { font-weight: 700; color: var(--gold); font-size: 1.1rem; }
-		.torrent-info .size { color: var(--text-secondary); font-size: 0.9rem; }
-		.torrent-stats { display: flex; gap: 12px; font-size: 0.85rem; }
-		.torrent-stats .seeds { color: #4caf50; }
-		.torrent-stats .peers { color: var(--red-accent); }
-		.btn-download { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.1); padding: 8px 16px; border-radius: 8px; color: #fff; font-weight: 600; font-size: 0.85rem; cursor: pointer; transition: all var(--transition); display: flex; align-items: center; gap: 8px; }
-		.btn-download:hover { background: var(--gold); color: #000; border-color: var(--gold); }
 
 		.episodes-list { display: flex; flex-direction: column; gap: 12px; }
 		.episode-item { display: flex; align-items: center; gap: 20px; background: var(--bg-card); padding: 12px 20px; border-radius: var(--border-radius); border: 1px solid transparent; transition: all var(--transition); cursor: pointer; }
@@ -550,6 +579,34 @@
 		.episode-item .ep-status.viewed { background: rgba(76,175,80,0.15); color: #4caf50; }
 		.episode-item .ep-status.unviewed { background: rgba(255,255,255,0.05); color: var(--text-muted); }
 
+		/* ===== Episodes tiles ===== */
+		.ep-tiles-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; }
+		.ep-tile {
+			position: relative; aspect-ratio: 16/9; border-radius: 10px; overflow: hidden;
+			cursor: pointer; border: 1px solid var(--glass-border);
+			transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+		}
+		.ep-tile:hover { transform: translateY(-3px); border-color: var(--gold); box-shadow: 0 8px 20px var(--gold-glow); }
+		.ep-tile .ep-tile-bg { position: absolute; inset: 0; background-size: cover; background-position: center; transition: transform 0.4s ease; }
+		.ep-tile:hover .ep-tile-bg { transform: scale(1.08); }
+		.ep-tile::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,12,0.92), rgba(10,10,12,0.1)); z-index: 1; }
+		.ep-tile .ep-tile-num {
+			position: absolute; top: 8px; left: 8px; z-index: 2;
+			background: var(--gold); color: #0a0a0c; font-weight: 800; font-size: 0.7rem;
+			padding: 2px 8px; border-radius: 6px;
+		}
+		.ep-tile .ep-tile-info { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px; z-index: 2; }
+		.ep-tile .ep-tile-info .t { font-size: 0.85rem; font-weight: 600; color: #fff; display: -webkit-box; -webkit-line-clamp: 1; -webkit-box-orient: vertical; overflow: hidden; }
+		.ep-tile .ep-tile-info .d { font-size: 0.7rem; color: var(--text-secondary); margin-top: 2px; }
+		.ep-tile .ep-tile-play {
+			position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+			z-index: 3; opacity: 0; transition: opacity var(--transition);
+			background: rgba(0,0,0,0.35); font-size: 1.8rem; color: #fff;
+		}
+		.ep-tile:hover .ep-tile-play { opacity: 1; }
+		.ep-tile.viewed { border-color: rgba(76,175,80,0.4); }
+
+		/* ===== Comments (исправлено: comment-head вместо header) ===== */
 		.comment-input-area { background: var(--bg-card); border-radius: var(--border-radius); padding: 20px; margin-bottom: 30px; border: 1px solid var(--glass-border); }
 		.comment-input-area textarea { width: 100%; background: rgba(0,0,0,0.3); border: 1px solid var(--glass-border); border-radius: 8px; padding: 12px; color: #fff; font-family: 'Inter', sans-serif; resize: none; height: 80px; outline: none; transition: border var(--transition); }
 		.comment-input-area textarea:focus { border-color: var(--gold); }
@@ -558,9 +615,9 @@
 		.comment-item { display: flex; gap: 16px; }
 		.comment-item .avatar { width: 40px; height: 40px; border-radius: 50%; background: #333; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--gold); flex-shrink: 0; }
 		.comment-item .content { flex: 1; }
-		.comment-item .content .header { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
-		.comment-item .content .header .name { font-weight: 600; font-size: 0.95rem; color: #fff; }
-		.comment-item .content .header .date { font-size: 0.8rem; color: var(--text-muted); }
+		.comment-item .content .comment-head { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+		.comment-item .content .comment-head .name { font-weight: 600; font-size: 0.95rem; color: #fff; }
+		.comment-item .content .comment-head .date { font-size: 0.8rem; color: var(--text-muted); }
 		.comment-item .content .text { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
 		.comment-item .content .actions { display: flex; gap: 16px; font-size: 0.8rem; color: var(--text-muted); }
 		.comment-item .content .actions button { background: none; border: none; color: inherit; cursor: pointer; display: flex; align-items: center; gap: 6px; transition: color var(--transition); font-family: 'Inter', sans-serif; }
@@ -629,11 +686,11 @@
 
 		.toggle-switch { position: relative; display: inline-block; width: 50px; height: 26px; flex-shrink: 0; }
 		.toggle-switch input { opacity: 0; width: 0; height: 0; }
-		.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 34px; }
-		.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
-		input:checked + .slider { background-color: var(--gold); }
-		input:checked + .slider:before { transform: translateX(24px); }
-		input:disabled + .slider { opacity: 0.6; cursor: not-allowed; }
+		.toggle-switch .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #333; transition: .4s; border-radius: 34px; }
+		.toggle-switch .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 4px; bottom: 4px; background-color: white; transition: .4s; border-radius: 50%; }
+		.toggle-switch input:checked + .slider { background-color: var(--gold); }
+		.toggle-switch input:checked + .slider:before { transform: translateX(24px); }
+		.toggle-switch input:disabled + .slider { opacity: 0.6; cursor: not-allowed; }
 
 		.select-styled,
 		.input-styled {
@@ -686,7 +743,7 @@
 			.hero-slide .slide-content h2 { font-size: 2rem; }
 			.hero-slide { padding: 40px; }
 			.footer .container { grid-template-columns: 1fr 1fr; }
-			.title-banner { height: 450px; }
+			.title-banner { min-height: 450px; }
 			.title-banner-content { flex-direction: column; align-items: flex-start; gap: 20px; padding-bottom: 20px; }
 			.title-poster { width: 160px; }
 			.title-info h1 { font-size: 2rem; }
@@ -757,9 +814,9 @@
 			.bottom-nav-item .bottom-avatar { display: block; width: 26px; height: 26px; border-radius: 50%; object-fit: cover; border: 2px solid var(--text-muted); transition: all var(--transition); }
 			.bottom-nav-item.active .bottom-avatar { border-color: var(--gold); }
 
-			.title-banner { height: auto; padding-top: 100px; padding-bottom: 20px; margin-top: -74px; }
+			.title-banner { min-height: auto; height: auto; padding-top: 100px; padding-bottom: 20px; margin-top: -74px; }
 			.title-banner::after { background: linear-gradient(to top, var(--bg-primary) 0%, rgba(10,10,12,0.8) 100%); }
-			.title-banner-content { position: relative; flex-direction: row; align-items: flex-end; gap: 16px; }
+			.title-banner-content { flex-direction: row; align-items: flex-end; gap: 16px; padding-bottom: 0; }
 			.title-poster { width: 120px; }
 			.title-info h1 { font-size: 1.5rem; }
 			.title-actions { flex-wrap: wrap; }
@@ -767,8 +824,6 @@
 			.episode-item { flex-direction: column; align-items: flex-start; gap: 12px; }
 			.episode-item .ep-img { width: 100%; }
 			.details-grid { grid-template-columns: 1fr; }
-			.torrent-item { flex-direction: column; align-items: flex-start; gap: 12px; }
-			.torrent-stats { width: 100%; justify-content: space-between; }
 			.related-grid { grid-template-columns: repeat(3, 1fr); }
 			.profile-header { flex-direction: column; text-align: center; }
 			.profile-stats { justify-content: center; }
@@ -974,69 +1029,77 @@
 		<div class="title-content">
 			<div class="container">
 				<div class="title-layout">
-					<!-- Main Content (Single Column) -->
+					<!-- Main Content -->
 					<div class="title-main">
 
-						<!-- Block 1: Overview -->
-						<div class="content-block">
-							<div class="overview-desc" id="tDesc"></div>
-							<div class="video-placeholder">
-								<img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" alt="Trailer">
-								<div class="play-btn"><i class="fas fa-play"></i></div>
-							</div>
+						<!-- Tabs -->
+						<div class="title-tabs">
+							<button class="title-tab active" data-tab="main">Основное</button>
+							<button class="title-tab" data-tab="episodes">Эпизоды</button>
+							<button class="title-tab" data-tab="tiles">Плитки</button>
+							<button class="title-tab" data-tab="trailer">Трейлер</button>
 						</div>
 
-						<!-- Block 2: Details -->
-						<div class="content-block">
-							<h3 class="block-title"><i class="fas fa-info-circle"></i> Детали</h3>
-							<div class="details-grid">
-								<div class="detail-item"><span class="label">Год выхода</span><span class="value" id="tDetailYear">2026</span></div>
-								<div class="detail-item"><span class="label">Тип</span><span class="value" id="tDetailType">TV Сериал</span></div>
-								<div class="detail-item"><span class="label">Студия</span><span class="value">MAPPA</span></div>
-								<div class="detail-item"><span class="label">Озвучка</span><span class="value">DAUNI</span></div>
-								<div class="detail-item"><span class="label">Серий</span><span class="value" id="tDetailEps">12</span></div>
-								<div class="detail-item"><span class="label">Длительность</span><span class="value">24 мин.</span></div>
-								<div class="detail-item"><span class="label">Статус</span><span class="value" style="color: #4caf50;">Онгоинг</span></div>
-								<div class="detail-item"><span class="label">Жанры</span><span class="value" id="tDetailGenres">Экшн, Драма</span></div>
+						<!-- Panel: Основное -->
+						<div class="title-tab-panel active" data-panel="main">
+							<div class="content-block">
+								<div class="overview-desc" id="tDesc"></div>
 							</div>
-						</div>
 
-						<!-- Block 3: Torrents -->
-						<div class="content-block">
-							<h3 class="block-title"><i class="fas fa-download"></i> Торренты</h3>
-							<div class="torrent-list">
-								<div class="torrent-item">
-									<div class="torrent-info"><span class="res">1080p</span><span class="size">1.2 GB</span></div>
-									<div class="torrent-stats"><span class="seeds"><i class="fas fa-arrow-up"></i> 124</span><span class="peers"><i class="fas fa-arrow-down"></i> 12</span></div>
-									<button class="btn-download"><i class="fas fa-download"></i> Скачать</button>
+							<div class="content-block">
+								<h3 class="block-title"><i class="fas fa-info-circle"></i> Детали</h3>
+								<div class="details-grid">
+									<div class="detail-item"><span class="label">Год выхода</span><span class="value" id="tDetailYear">2026</span></div>
+									<div class="detail-item"><span class="label">Тип</span><span class="value" id="tDetailType">TV Сериал</span></div>
+									<div class="detail-item"><span class="label">Студия</span><span class="value">MAPPA</span></div>
+									<div class="detail-item"><span class="label">Озвучка</span><span class="value">DAUNI</span></div>
+									<div class="detail-item"><span class="label">Серий</span><span class="value" id="tDetailEps">12</span></div>
+									<div class="detail-item"><span class="label">Длительность</span><span class="value">24 мин.</span></div>
+									<div class="detail-item"><span class="label">Статус</span><span class="value" style="color: #4caf50;">Онгоинг</span></div>
+									<div class="detail-item"><span class="label">Жанры</span><span class="value" id="tDetailGenres">Экшн, Драма</span></div>
 								</div>
-								<div class="torrent-item">
-									<div class="torrent-info"><span class="res">720p</span><span class="size">650 MB</span></div>
-									<div class="torrent-stats"><span class="seeds"><i class="fas fa-arrow-up"></i> 89</span><span class="peers"><i class="fas fa-arrow-down"></i> 5</span></div>
-									<button class="btn-download"><i class="fas fa-download"></i> Скачать</button>
+							</div>
+
+							<div class="content-block">
+								<h3 class="block-title"><i class="fas fa-microphone-alt"></i> Работа над релизом</h3>
+								<div class="team-grid">
+									<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">Lupin</div><div class="role">Озвучка</div></div></div>
+									<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">Nebios</div><div class="role">Озвучка</div></div></div>
+									<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">OksanaTay</div><div class="role">Озвучка</div></div></div>
+									<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">Kota</div><div class="role">Оформление</div></div></div>
 								</div>
 							</div>
 						</div>
 
-						<!-- Block 4: Team -->
-						<div class="content-block">
-							<h3 class="block-title"><i class="fas fa-microphone-alt"></i> Работа над релизом</h3>
-							<div class="team-grid">
-								<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">Lupin</div><div class="role">Озвучка</div></div></div>
-								<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">Nebios</div><div class="role">Озвучка</div></div></div>
-								<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">OksanaTay</div><div class="role">Озвучка</div></div></div>
-								<div class="team-card"><div class="avatar"><i class="fas fa-user"></i></div><div class="info"><div class="name">Kota</div><div class="role">Оформление</div></div></div>
+						<!-- Panel: Эпизоды (список) -->
+						<div class="title-tab-panel" data-panel="episodes">
+							<div class="content-block">
+								<h3 class="block-title"><i class="fas fa-list-ol"></i> Эпизоды</h3>
+								<div class="episodes-list" id="tEpisodesList"></div>
 							</div>
 						</div>
 
-						<!-- Block 5: Episodes -->
-						<div class="content-block">
-							<h3 class="block-title"><i class="fas fa-list-ol"></i> Эпизоды</h3>
-							<div class="episodes-list" id="tEpisodesList"></div>
+						<!-- Panel: Плитки -->
+						<div class="title-tab-panel" data-panel="tiles">
+							<div class="content-block">
+								<h3 class="block-title"><i class="fas fa-grip"></i> Плитки эпизодов</h3>
+								<div class="ep-tiles-grid" id="tTilesList"></div>
+							</div>
 						</div>
 
-						<!-- Block 6: Comments -->
-						<div class="content-block">
+						<!-- Panel: Трейлер -->
+						<div class="title-tab-panel" data-panel="trailer">
+							<div class="content-block">
+								<h3 class="block-title"><i class="fas fa-film"></i> Трейлер</h3>
+								<div class="video-placeholder">
+									<img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?q=80&w=1200&auto=format&fit=crop" alt="Trailer">
+									<div class="play-btn"><i class="fas fa-play"></i></div>
+								</div>
+							</div>
+						</div>
+
+						<!-- Comments (всегда) -->
+						<div class="content-block" style="margin-top: 40px;">
 							<h3 class="block-title"><i class="fas fa-comments"></i> Комментарии (154)</h3>
 							<div class="comment-input-area">
 								<textarea placeholder="Напишите комментарий..."></textarea>
@@ -1048,7 +1111,7 @@
 								<div class="comment-item">
 									<div class="avatar">A</div>
 									<div class="content">
-										<div class="header"><span class="name">Alex</span><span class="date">2 часа назад</span></div>
+										<div class="comment-head"><span class="name">Alex</span><span class="date">2 часа назад</span></div>
 										<div class="text">Отличная озвучка, как всегда на высоте! Голоса идеально подходят персонажам.</div>
 										<div class="actions"><button><i class="fas fa-reply"></i> Ответить</button><button><i class="fas fa-heart"></i> 12</button></div>
 									</div>
@@ -1056,7 +1119,7 @@
 								<div class="comment-item">
 									<div class="avatar">M</div>
 									<div class="content">
-										<div class="header"><span class="name">Maria</span><span class="date">5 часов назад</span></div>
+										<div class="comment-head"><span class="name">Maria</span><span class="date">5 часов назад</span></div>
 										<div class="text">Ждала этот эпизод всю неделю. Спасибо студии за качественную работу и быстрый перевод!</div>
 										<div class="actions"><button><i class="fas fa-reply"></i> Ответить</button><button><i class="fas fa-heart"></i> 8</button></div>
 									</div>
@@ -1189,7 +1252,6 @@
 				</div>
 				<div class="settings-content">
 
-					<!-- Panel: Account -->
 					<div class="settings-panel active" data-panel="account">
 						<div class="settings-group">
 							<h3>Профиль</h3>
@@ -1217,7 +1279,6 @@
 						</div>
 					</div>
 
-					<!-- Panel: Site -->
 					<div class="settings-panel" data-panel="site">
 						<div class="settings-group">
 							<h3>Настройки сайта</h3>
@@ -1254,7 +1315,6 @@
 						</div>
 					</div>
 
-					<!-- Panel: Player -->
 					<div class="settings-panel" data-panel="player">
 						<div class="settings-group">
 							<h3>Настройки плеера</h3>
@@ -1293,7 +1353,6 @@
 						</div>
 					</div>
 
-					<!-- Panel: Notifications -->
 					<div class="settings-panel" data-panel="notifications">
 						<div class="settings-group">
 							<h3>Уведомления</h3>
@@ -1580,8 +1639,14 @@
 			window.navigate = navigate;
 
 			// ===== TITLE PAGE =====
+			function resetTitleTab() {
+				document.querySelectorAll('.title-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === 'main'));
+				document.querySelectorAll('.title-tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === 'main'));
+			}
+
 			function openTitlePage(data) {
 				navigate('title');
+				resetTitleTab();
 
 				document.getElementById('tBanner').style.backgroundImage = `url('${data.bannerImg || data.img}')`;
 				document.getElementById('tPoster').style.backgroundImage = `url('${data.img}')`;
@@ -1604,14 +1669,19 @@
 
 				// Episodes
 				const epList = document.getElementById('tEpisodesList');
+				const tilesList = document.getElementById('tTilesList');
 				epList.innerHTML = '';
+				tilesList.innerHTML = '';
 				const totalEps = 12;
 				document.getElementById('tDetailEps').textContent = totalEps;
 
 				for (let i = 1; i <= totalEps; i++) {
 					const isViewed = i < 5;
+
+					// Список
 					const row = document.createElement('div');
 					row.className = 'episode-item' + (i === 1 ? ' active' : '');
+					row.dataset.ep = i;
 					row.innerHTML = `
 						<div class="ep-num">${i}</div>
 						<div class="ep-img" style="background-image: url('${posters[i % posters.length]}')"></div>
@@ -1631,6 +1701,25 @@
 						row.classList.add('active');
 					});
 					epList.appendChild(row);
+
+					// Плитка
+					const tile = document.createElement('div');
+					tile.className = 'ep-tile' + (isViewed ? ' viewed' : '');
+					tile.innerHTML = `
+						<div class="ep-tile-bg" style="background-image:url('${posters[i % posters.length]}')"></div>
+						<div class="ep-tile-num">${i}</div>
+						<div class="ep-tile-info">
+							<div class="t">${i === 1 ? 'Начало пути' : 'Новые испытания'}</div>
+							<div class="d">${new Date(now - (totalEps - i) * dayMs).toLocaleDateString('ru-RU')}</div>
+						</div>
+						<div class="ep-tile-play"><i class="fas fa-play-circle"></i></div>
+					`;
+					tile.addEventListener('click', () => {
+						const items = epList.querySelectorAll('.episode-item');
+						items.forEach(r => r.classList.remove('active'));
+						if (items[i - 1]) items[i - 1].classList.add('active');
+					});
+					tilesList.appendChild(tile);
 				}
 
 				// Related
@@ -1672,6 +1761,12 @@
 				data.forEach(item => {
 					const card = document.createElement('div');
 					card.className = 'release-card';
+
+					const genresHtml = (item.genres || [])
+						.slice(0, 3)
+						.map(g => `<span>${g}</span>`)
+						.join('');
+
 					card.innerHTML = `
 						<div class="poster" style="background-image: url('${item.img}')"></div>
 						<div class="badges">
@@ -1679,12 +1774,13 @@
 							<span class="badge-rating"><i class="fas fa-star"></i> ${item.rating}</span>
 						</div>
 						<div class="overlay">
-							<div class="episode-info">Эпизод ${item.episode} • Сезон ${item.season}</div>
 							<div class="title">${item.title}</div>
+							<div class="episode-info">Эпизод ${item.episode} • Сезон ${item.season}</div>
 							<div class="meta">
 								<span><i class="fas fa-calendar"></i> ${item.year}</span>
 								<span><i class="fas fa-tag"></i> ${item.type}</span>
 							</div>
+							<div class="overlay-genres">${genresHtml}</div>
 							<button class="btn-watch">Смотреть</button>
 						</div>
 					`;
@@ -1846,7 +1942,7 @@
 				const maxIndex = Math.max(0, items.length - perView);
 				continueIndex = Math.min(Math.max(0, continueIndex), maxIndex);
 
-				const itemWidth = items[0].offsetWidth + 20; // width + gap
+				const itemWidth = items[0].offsetWidth + 20;
 				track.style.transform = `translateX(-${continueIndex * itemWidth}px)`;
 
 				prev.classList.toggle('hidden', continueIndex === 0);
@@ -2006,6 +2102,17 @@
 					const panelName = btn.dataset.panel;
 					document.querySelectorAll('.settings-panel').forEach(p => p.classList.remove('active'));
 					const panel = document.querySelector(`.settings-panel[data-panel="${panelName}"]`);
+					if (panel) panel.classList.add('active');
+				});
+			});
+
+			// ===== TITLE TABS =====
+			document.querySelectorAll('.title-tab').forEach(tab => {
+				tab.addEventListener('click', () => {
+					document.querySelectorAll('.title-tab').forEach(t => t.classList.remove('active'));
+					tab.classList.add('active');
+					document.querySelectorAll('.title-tab-panel').forEach(p => p.classList.remove('active'));
+					const panel = document.querySelector(`.title-tab-panel[data-panel="${tab.dataset.tab}"]`);
 					if (panel) panel.classList.add('active');
 				});
 			});
